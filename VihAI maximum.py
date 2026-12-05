@@ -27,12 +27,6 @@ from docx import Document
 st.set_page_config(page_title='VihAI', page_icon='✨', layout='centered')
 st.title('VihAI')
 st.caption('Your all-in-one AI assistant')
-selected_model = st.sidebar.selectbox(
-    'Chat model', choices,
-    index=choices.index(default_model),
-    help='Models are loaded from the provider catalogue when available.'
-)
-
 
 def secret(name, default=''):
     try:
