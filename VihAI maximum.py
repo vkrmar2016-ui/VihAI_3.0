@@ -127,7 +127,12 @@ def memories():
 
 def history():
     with sqlite3.connect(DB) as conn:
-        return [{'role': role, 'content': content} for role, content in conn.execute('SELECT role, content FROM history ORDER BY id DESC LIMIT 30')]
+        return [
+            {'role': role, 'content': content}
+            for role, content in conn.execute(
+                'SELECT role, content FROM history ORDER BY id ASC LIMIT 30'
+            )
+        ]
 
 
 def save(role, content):
